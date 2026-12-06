@@ -1,0 +1,29 @@
+# Regression tests for the setup that steers Claude (CLAUDE.md, .claude/,
+# REVIEW.md). Runs when that setup changes, and nightly. A drop in the pass rate
+# means a config change made Claude worse: review it before merging.
+name: Agent evals
+on:
+  pull_request:
+    paths: ["CLAUDE.md", "REVIEW.md", ".claude/**", "evals/**"]
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      # Add your project's own setup here (npm ci, pip install, …) so the
+      # cases' check commands can run.
+      - name: Run eval cases
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_MIN_PASS_RATE: "0.8"
+        run: bash evals/run.sh

@@ -1,0 +1,14 @@
+{
+  "name": "dan-sdlc-tools",
+  "description": "Dan's Claude Code plugins for an AI-native software lifecycle",
+  "owner": {
+    "name": "Dan Jackson"
+  },
+  "plugins": [
+    {
+      "name": "ai-native-sdlc",
+      "source": "./plugins/ai-native-sdlc",
+      "description": "Spec-first lifecycle: intent → spec → plan → build → review → release, with policy skills, guardrail hooks and human gates."
+    }
+  ]
+}

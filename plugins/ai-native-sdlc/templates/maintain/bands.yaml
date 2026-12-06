@@ -1,0 +1,10 @@
+# One metric with a stable baseline. Detection stays deterministic (monitor.js);
+# Claude is only called once a band is breached, and the tier limits what it may do.
+metric: ci_test_failure_rate        # or post_deploy_5xx_rate, pr_cycle_time_hours
+baseline_days: 30                   # rolling window for mean and standard deviation
+tiers:
+  1: log                            # beyond 1 sigma: write to the log only
+  2: diagnose                       # beyond 2 sigma: run /ai-native-sdlc:diagnose read-only
+  3: propose                        # beyond 3 sigma: diagnose, then open a PR or propose
+                                    # a pre-approved rollback; a human still approves
+drift_rule: 7                       # also alert when 7 points in a row sit above the mean

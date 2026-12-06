@@ -1,0 +1,30 @@
+{
+  "stack": "javascript",
+  "commands": {
+    "format": "npx prettier --write {file}",
+    "lint": "npx eslint --fix {file}",
+    "test": "npm test",
+    "typecheck": "",
+    "build": "npm run build"
+  },
+  "formatExtensions": [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".css", ".json"],
+  "protectedPaths": [
+    "package-lock.json",
+    "dist/**",
+    "build/**",
+    "**/generated/**"
+  ],
+  "testPaths": [
+    "**/*.test.{js,jsx,ts,tsx}",
+    "**/*.spec.{js,jsx,ts,tsx}",
+    "**/__tests__/**",
+    "tests/**",
+    "test/**"
+  ],
+  "productionPatterns": [
+    "--prod\\b",
+    "\\bnpm publish\\b",
+    "\\bdeploy\\b.*\\bprod(uction)?\\b"
+  ],
+  "secretPatterns": []
+}

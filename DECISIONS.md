@@ -1,0 +1,50 @@
+# Decisions and reasons
+
+The decisions behind this plugin, so a future session (or future me) can change them knowingly. Source: Anthropic's "AI-native SDLC playbook" (Aug 21, 2026) and the planning conversation that produced v0.1.0.
+
+## Process
+
+- **Six stages with the playbook's names, including its naming clash.** The Plan stage writes intent.md; the Build stage writes plan.md (named after Claude Code's plan mode). The clash is confusing, but I chose to keep the playbook's conventions rather than rename them. The Build planning command is `plan-build`, because a bare `/plan` may collide with a built-in.
+- **One folder per change** (`intent/<date>-<slug>/` holding intent, spec and plan), not one master intent file and not one file per feature area. A later change to the same feature is a new intent. That makes the folder a permanent log of requests and an audit trail.
+- **Intent sizing is a judgment call:** one intent is something you'd accept or reject as a whole. Phased work gets split into linked intents.
+- **What vs how.** The intent is what and why only. The spec is the design-level how (requirements, stack, policies applied). plan.md is the code-level how (files, order, tests). Research that answers "what" happens in the intent; design research in the spec; codebase research in plan-build.
+- **Claude writes the intent, not me.** I describe the idea, Claude interviews me and writes intent.md from the template, and I correct it.
+- **Five intent fields kept as-is:** problem, proposed outcome, affected users and systems, constraints, open questions.
+
+## Automation level
+
+- The playbook's path is by hand → slash command → automatic (CI fires when the previous file merges). **v0.1 is at the slash-command level.**
+- **Solo shortcut:** `/spec` runs locally right after I approve the intent, with no merge-then-CI step. The merge-triggered job exists for teams, where the merge is the product owner's recorded sign-off. The gate itself stays: correct the intent before the spec is written from it.
+- `/new-project` is the explicit starting command. That's more reliable than hoping a skill triggers. The intent-writer skill can also trigger on its own from a description.
+- No line in my user-level `~/.claude/CLAUDE.md` for now. If I add one, keep it conditional ("new project with no repo → run /ai-native-sdlc:new-project"), since that file loads in every session.
+
+## Where things live
+
+- **Plugin** holds whatever applies to every project: the process skills, policy skills, subagents, hooks and templates.
+- **Each repo** holds its own CLAUDE.md, intent/ folder, REVIEW.md, `.claude/sdlc.json` and CI workflows. Plugins can't carry a CLAUDE.md, which is why new-project writes one from the template.
+- Non-negotiable rules for an organization belong in IT-managed settings, not a plugin. That doesn't apply while I'm solo.
+
+## Stack and hooks
+
+- **The language is chosen per project, in the spec**, not in the plugin. Rough consensus from research: use mainstream languages; plain JS or Python is fine for small tools; prefer typed (TypeScript, or Python with type hints and a checker) for anything maintained, because the compiler catches Claude's mistakes. The front end will be JavaScript/Node.
+- **Hooks set up after the spec, not in new-project**, because the stack isn't known until Design. `setup-stack` writes `.claude/sdlc.json`, and the hooks read it at runtime. With no config, the stack-specific hooks do nothing.
+- Hooks are written in Node (no jq dependency). Fast per-file checks run after each edit; the full suite and typecheck run at the end of a task.
+- **Skill, hook or subagent?** Knowledge Claude should apply is a skill. Something that must happen every time is a hook. A separate job that needs a clean context is a subagent. So linting is a hook, code cleanup is a subagent, and architecture is a skill.
+
+## Policies
+
+- **Security baseline written now**, even solo: no secrets in code, validate input, auth on every endpoint, no personal data in logs, current dependencies, least privilege, HTTPS.
+- **Brand and UX** start as templates. UX has a small accessibility baseline. No compliance skill while solo.
+- Skills are advisory; the rules that must never break also have a hook (secrets, protected paths) or a review check.
+
+## Review and release
+
+- **Review threshold:** the playbook's default. Important means it breaks behavior, leaks data or breaks a policy; at most five nits.
+- **Sign-off:** me, for merges (branch protection) and production releases (the hook's ask prompt on `productionPatterns`).
+- The agent goes up to the production gate and never past it: `ship` never merges, and `release` stops at the deploy command.
+
+## Later
+
+- Evals once I have 20+ real tasks; one eval per production incident after that.
+- Monitoring: pick one metric; detection stays deterministic and Claude is only called on a breach.
+- Possible next step: trigger `/spec` from CI when an intent merges, if collaborators join.

@@ -1,0 +1,7 @@
+{
+  "name": "example-replace-me",
+  "prompt": "Replace this with a real task from your recent work.",
+  "allowedTools": "Read,Edit,Write,Bash(npm test*)",
+  "maxTurns": 25,
+  "check": "npm test"
+}

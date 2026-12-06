@@ -1,0 +1,34 @@
+---
+name: sdlc-workflow
+description: The AI-native SDLC process this plugin runs (Plan → Design → Build → Test → Deploy → Maintain) and which stage or command comes next. Use when the user asks where a change stands, what to do next, how the process works, or starts work in a repo that has an intent/ folder.
+---
+# AI-native SDLC workflow
+
+Work moves through six stages. Each stage ends by committing one file, and the next stage starts by reading it. The chain of commits is the audit trail.
+
+| Stage | Command | Reads | Writes | Human gate |
+|---|---|---|---|---|
+| Plan | `/ai-native-sdlc:new-project` (first time) or `/ai-native-sdlc:intent-writer` | the conversation | `intent/<id>/intent.md` | Author corrects and approves the intent |
+| Design | `/ai-native-sdlc:spec` | intent.md + policy skills | `intent/<id>/spec.md` | Approve the spec, settle flagged conflicts |
+| Build | `/ai-native-sdlc:plan-build`, then `/ai-native-sdlc:build` | spec.md + codebase | `intent/<id>/plan.md`, code, tests | Approve plan.md before any code |
+| Test | runs inside build; `/ai-native-sdlc:fix` for bugs | plan.md | passing checks | None routine |
+| Deploy | `/ai-native-sdlc:review`, `/ai-native-sdlc:ship`, `/ai-native-sdlc:release` | REVIEW.md, spec, plan | PR, release | Approve merge and production release |
+| Maintain | `/ai-native-sdlc:diagnose` | an alert, bug or ticket | a new `intent.md` | Triage: fix now, schedule or dismiss |
+
+## Where things live
+
+- Each change gets its own folder: `intent/<YYYY-MM-DD>-<slug>/` holding `intent.md`, `spec.md` and `plan.md`. One folder per change, never one master file. A later change to the same feature is a new folder.
+- `CLAUDE.md` at the repo root: this project's commands, conventions and recurring mistakes.
+- `.claude/sdlc.json`: the stack's format, lint and test commands, plus protected paths. The plugin's hooks read it, and do nothing until it exists.
+- `REVIEW.md` at the repo root: what the AI reviewer checks and what counts as Important.
+
+## Rules that hold in every stage
+
+1. Never skip a gate. If the file a stage reads doesn't exist or isn't approved, stop and say which command produces it.
+2. If a later stage finds a gap in an earlier file (planning finds the spec is wrong, say), update that earlier file in the same commit. Don't decide it quietly downstream.
+3. Each file has a `Status:` line: `draft`, `approved`, `implemented` or `closed`. Only the user changes a file to `approved`.
+4. Working solo, the user is author, product owner and release approver. Ask them at each gate; don't assume approval.
+
+## Answering "where are we?"
+
+List the folders under `intent/`, read each `Status:` line, and report each change's stage and the next command to run.

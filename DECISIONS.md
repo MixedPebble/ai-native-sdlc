@@ -48,3 +48,16 @@ The decisions behind this plugin, so a future session (or future me) can change 
 - Evals once I have 20+ real tasks; one eval per production incident after that.
 - Monitoring: pick one metric; detection stays deterministic and Claude is only called on a breach.
 - Possible next step: trigger `/spec` from CI when an intent merges, if collaborators join.
+
+## Changes in 0.2.0 (after the first real Plan stage, event-finder)
+
+Source: my review of the output, plus the project session's own report on what was unclear in the skills.
+
+- **new-project asks where the project lives and what to call it before scaffolding.** v0.1 scaffolded in the current folder, which turned out to be an app scratch workspace. It also verifies the scaffold now, fills in CLAUDE.md's name and description, and says "two commits" explicitly.
+- **The interview is plain conversation, not multiple-choice prompts or plan mode.** Option prompts made me pick "Other" to say what I meant.
+- **The intent template has Examples and Ideas so far sections.** Examples (today's workaround, real misses, real hits) were the most useful thing in the first intent: they showed the events I miss are niche fan events, which changes which data sources matter. Ideas so far keeps my candidate solutions out of the open questions, so they don't anchor the research.
+- **Open questions are neutral, and the ones that could sink the idea are marked [blocking].** Feasibility research stays in the spec, but the spec answers blocking questions first and stops if one is fatal.
+- **The size check looks for separable pieces inside a stage too** (collecting data vs. learning interests), not only for growth stages. Follow-up intents are named under Related and not written until they're next.
+- **Success measures must be checkable** (a count, a share, a yes/no).
+- **The spec finds its own options before weighing the author's ideas, and tests every option against the intent's Examples.** The spec template gained Blocking questions, Build order and Examples check sections.
+- **Watching, not changed yet:** asking what access a connected account needs (read-only or write). One case so far.

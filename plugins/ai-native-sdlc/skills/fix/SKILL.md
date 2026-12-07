@@ -33,5 +33,5 @@ Change code only, until the new test and the full suite pass. If you're convince
 
 1. Delete `.claude/sdlc-fix-lock`.
 2. Run the full checks and paste the output.
-3. Commit as `fix: <bug>`, then suggest `/ai-native-sdlc:review`.
+3. Commit as `fix: <bug>`, then recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:review`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill).
 4. If the bug came from production, suggest adding an eval case for it (see `templates/evals/README.md`) so it can't come back unnoticed.

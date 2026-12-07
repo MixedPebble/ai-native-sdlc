@@ -30,4 +30,4 @@ Create `plan.md` beside the spec from `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`:
 
 Invite the user to challenge it: what could this break, what's the riskiest step, what didn't you choose? Iterate until someone who never saw this conversation could implement it from plan.md alone.
 
-When the user approves, set `Status: approved`, commit as `plan: <title>`, and tell them the next step is `/ai-native-sdlc:build`.
+When the user approves, set `Status: approved`, commit as `plan: <title>`, and recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:build`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill).

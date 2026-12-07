@@ -61,3 +61,8 @@ Source: my review of the output, plus the project session's own report on what w
 - **Success measures must be checkable** (a count, a share, a yes/no).
 - **The spec finds its own options before weighing the author's ideas, and tests every option against the intent's Examples.** The spec template gained Blocking questions, Build order and Examples check sections.
 - **Watching, not changed yet:** asking what access a connected account needs (read-only or write). One case so far.
+
+## Changes in 0.2.1
+
+- **One stage per session.** Each stage now ends by recommending a new session for the next one, instead of offering to run it in the same session. A fresh session works only from the committed files, which keeps rejected ideas and half-decisions from the earlier conversation out, leaves room for heavy research, and tests that the files stand alone. The spec skill also says to work only from the files and to write any missing answer back into intent.md.
+- **Later, not now:** an orchestrator command that keeps one main session for the conversational stages (interview, plan approval) and hands heavy stages to subagents that read the files. Revisit after a full round of skill updates.

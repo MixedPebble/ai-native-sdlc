@@ -49,4 +49,4 @@ Once the user approves the intent, make **two** commits:
 1. `chore: scaffold ai-native-sdlc project`: `.gitignore`, `intent/.gitkeep`, `CLAUDE.md`.
 2. `intent: <title>`: the intent folder.
 
-Don't push. Then tell the user the next step is `/ai-native-sdlc:spec`.
+Don't push. Then recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:spec`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill).

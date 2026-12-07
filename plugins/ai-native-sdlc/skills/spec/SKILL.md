@@ -13,6 +13,8 @@ Target: $ARGUMENTS. If it's empty, use the most recent folder under `intent/` wh
 - Every policy skill that applies: `security-baseline`, `brand-guidelines`, `ux-guidelines`, `architecture-principles`, and any of the user's own policy skills. Load them; don't work from memory.
 - `CLAUDE.md` and the existing code, if any, so the spec fits what's there.
 
+Work only from these files, not from anything said earlier in this session. If something you need isn't in them, ask the user, then add the answer to intent.md so the record stays complete.
+
 ## 2. Answer the blocking questions first
 
 If the intent has **[blocking]** open questions, research those before any design work. For each one, report the answer and the evidence. If an answer sinks the idea, or changes it a lot (the data doesn't exist, or costs far more than the constraints allow), stop and tell the user before writing anything else. They may want to revise the intent.
@@ -58,4 +60,4 @@ If writing the spec showed that the intent was wrong or incomplete, fix intent.m
 ## 7. Next
 
 - If `.claude/sdlc.json` doesn't exist yet, run the `setup-stack` skill now, since the stack is now known.
-- Then tell the user the next step is `/ai-native-sdlc:plan-build`.
+- Then recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:plan-build`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill).

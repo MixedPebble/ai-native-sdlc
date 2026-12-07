@@ -33,6 +33,6 @@ When every step is complete:
 1. Run the full checks (build, typecheck, test, lint) and paste the real output.
 2. Hand off to the `verifier` subagent. Its fresh context isn't colored by the assumptions that produced the code. Fix anything it reports and verify again.
 3. Optionally run the `code-simplifier` subagent on the changed files, then re-run the tests.
-4. Set plan.md to `Status: implemented` and tell the user the next step is `/ai-native-sdlc:review`.
+4. Set plan.md to `Status: implemented`, commit, and recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:review`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill). A reviewer that didn't write the code catches more.
 
 Never report a task complete without the checks' output in hand.

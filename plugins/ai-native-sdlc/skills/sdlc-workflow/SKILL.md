@@ -28,6 +28,7 @@ Work moves through six stages. Each stage ends by committing one file, and the n
 2. If a later stage finds a gap in an earlier file (planning finds the spec is wrong, say), update that earlier file in the same commit. Don't decide it quietly downstream.
 3. Each file has a `Status:` line: `draft`, `approved`, `implemented` or `closed`. Only the user changes a file to `approved`.
 4. Working solo, the user is author, product owner and release approver. Ask them at each gate; don't assume approval.
+5. **One stage per session.** Start each stage in a new session that reads only the committed files. That keeps the earlier conversation (rejected ideas, half-decisions) from leaking in, leaves room for the stage's own work, and tests that the files stand on their own. If a stage needs something the files don't say, the fix is to add it to the right file, not to carry the conversation over.
 
 ## Answering "where are we?"
 

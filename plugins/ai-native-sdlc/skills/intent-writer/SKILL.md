@@ -58,4 +58,4 @@ Show the full draft and ask the user to correct it. Revise until they approve, t
 
 Never mark an intent approved on your own. Working solo, the user's "approved" is the product owner's sign-off.
 
-When it's approved, offer to run `/ai-native-sdlc:spec` straight away. Working solo, the spec is written locally right after approval; there's no need to wait for a merge.
+When it's approved and committed, recommend starting the next stage in a **new session** in this folder: `/ai-native-sdlc:spec`. Don't offer to run it in this session. A fresh session works only from the committed files, so nothing from this conversation leaks in (see the `sdlc-workflow` skill). Working solo, there's no need to wait for a merge before writing the spec.

@@ -27,11 +27,14 @@ Start from the closest preset and confirm with the user before installing anythi
 
 Make sure build, test and lint each run with a single command that exits non-zero on failure. Add `package.json` scripts, a Makefile target or the equivalent if needed, and install the dev dependencies once the user agrees.
 
+**Keep tests apart from the running app.** End-to-end and database tests get their own ports and their own database, never the ones a dev or preview server uses. Then a running demo can't block the tests, and the tests can't wipe the demo's data. Put those ports and the test database name in the test config, and note them in CLAUDE.md.
+
 ## 4. Write .claude/sdlc.json
 
 Copy `${CLAUDE_PLUGIN_ROOT}/templates/sdlc.json` and fill it in:
 
 - `commands`: the format, lint, test, typecheck and build commands. Leave a command as `""` to skip it.
+- `checks`: every command a stage must run before calling work done, in order, slow ones included (end-to-end, database tests). This is the one list build, fix, address-review, review, release and the verifier all run.
 - `formatExtensions`: the file extensions the per-file commands apply to.
 - `protectedPaths`: globs Claude must never edit, such as generated code, vendored code, lockfiles and migrations once applied. Ask the user which paths apply.
 - `testPaths`: globs that match test files. These are locked during `/ai-native-sdlc:fix`.

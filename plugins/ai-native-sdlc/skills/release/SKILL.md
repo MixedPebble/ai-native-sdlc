@@ -10,7 +10,7 @@ The agent goes up to the production gate and never past it without the user's ap
 ## 1. Prepare
 
 1. Make sure you're on an up-to-date main with a clean working tree.
-2. Run the full checks (build, typecheck, test) and paste the output. Stop if anything fails.
+2. Run every command in `checks` from `.claude/sdlc.json`, in order and paste the output. Stop if anything fails or can't run.
 3. Draft the changelog from the merged PRs since the last release, grouped by intent title.
 4. Propose a version number and why. Bump it and commit once the user agrees.
 

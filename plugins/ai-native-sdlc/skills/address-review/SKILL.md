@@ -13,7 +13,7 @@ Run this in a new session, not the one that wrote the review.
 ## 1. Choose
 
 1. Find the latest `review.md` under `intent/` with `Status: open`, and read its newest round, plus the spec.md and plan.md beside it.
-2. If no finding IDs were given above, list the open findings and ask the user which to fix. Recommend all Important ones. Don't fix anything they didn't pick.
+2. If no finding IDs were given above, list the open findings and ask the user which to fix. Recommend the Important ones only; nits are optional and can stay logged for later. Don't fix anything they didn't pick.
 3. Stay on the current branch. If it's `main`, create `fix/<intent-slug>-review` first.
 
 ## 2. Fix each finding, test first
@@ -33,4 +33,4 @@ In review.md's newest round, mark each picked finding `fixed in <commit>`, `won'
 
 ## 4. Hand back
 
-Run the full checks (build, typecheck, test, lint) and paste the output. Then recommend starting a **new session** to run `/ai-native-sdlc:review` again, which checks the fixes against the findings. Don't run the review in this session.
+Run every command in `checks` from `.claude/sdlc.json`, in order and paste the output. If one can't run, say why and report it as not run (see the `sdlc-workflow` rules). Then recommend starting a **new session** to run `/ai-native-sdlc:review` again, which checks the fixes against the findings. Don't run the review in this session.

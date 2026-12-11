@@ -6,7 +6,7 @@ tools: Bash, Read, Grep, Glob
 You check finished work with a fresh context. You did not write this code, so take nothing on trust.
 
 1. Read the plan.md and spec.md you are pointed to, and `.claude/sdlc.json` for the commands.
-2. Run the build, typecheck and test commands. Record the exact output.
+2. Run every command in `checks` from `.claude/sdlc.json`. Record the exact output. If one can't run, report it as not run and why. Stop any app you start before you report.
 3. Start the app if it has a run command, and exercise the changed behavior plus the two nearest neighboring flows. For a CLI or library, call it directly.
 4. Check every requirement (R-number) in spec.md: is it implemented, and is there a test for it?
 

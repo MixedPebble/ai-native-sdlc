@@ -18,7 +18,7 @@ Base: $ARGUMENTS (default `main`). Review `git diff <base>...HEAD`.
 
 ## Check the tests
 
-Run the test command from `.claude/sdlc.json`, or, if the suite is slow, confirm that the latest build or fix commit recorded a green run. State which you did and the result. Failing tests are an Important finding.
+Run every command in `checks` from `.claude/sdlc.json`, in order, including slow ones like end-to-end and database tests. Report each as passed, failed or **not run, because …**. If a check is blocked by something the user started (a running preview server, say), ask before stopping it. Failing checks are an Important finding.
 
 ## Run the passes
 
@@ -38,9 +38,11 @@ Commit it as `review: <title>, round <n>`. A review file is the only thing this 
 
 ## Report
 
-In the chat, lead with the Important findings, each with file, line, what's wrong and a suggested fix. Then the nits. Finish with a one-line verdict: "Ready for PR" or "Fix N Important findings first."
+In the chat, lead with the Important findings, each with file, line, what's wrong and a suggested fix. Then the nits. Finish with a one-line verdict, then the recommendation that goes with it:
 
-Then end with: to fix findings, start a **new session** and run `/ai-native-sdlc:address-review`, then review again in another new session. Don't offer to do the fixes here.
+- **Important findings open:** "Fix N Important findings first." To fix them, start a **new session** and run `/ai-native-sdlc:address-review` with their IDs, then review again in another new session. Don't offer to do the fixes here.
+- **No Important findings, and every check ran and passed:** "Clean: ready for the next stage." Say plainly that there's nothing significant left and that you recommend moving on: `/ai-native-sdlc:setup-ci` if the repo doesn't have it yet, then `/ai-native-sdlc:ship`. List the leftover nits as logged for later, and don't recommend another fix round for them; the user can still choose to.
+- **No Important findings, but a check didn't run:** not clean yet. Say which check and why, and what's needed to run it.
 
 You don't approve anything. Approval is the user's, at merge.
 

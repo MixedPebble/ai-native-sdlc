@@ -74,3 +74,10 @@ Source: my review of the output, plus the project session's own report on what w
 - **Nits that show wrong information are Important.** Two nits in round 1 meant a saved event could show the wrong status.
 - **The spec stays lean.** The first spec ran 515 lines and 49 requirements, specced a piece meant for a later change, and drifted into table layouts and libraries. The spec now covers only the first piece when it recommends a split, keeps stage-two preparation in a Later list, stays at design level, and flags itself past about 200 lines or 25 requirements.
 - **Not changed yet:** visual design (the first build looked rough; brand and UX skills are still empty, and nothing reviews visuals before code). To discuss: probably a mock-up step in Design. Also still watching: asking what access connected accounts need.
+
+## Changes in 0.3.1 (after review rounds 2 and 3, event-finder)
+
+- **Review says when it's done.** With no Important findings and every check passed, the verdict is "Clean: ready for the next stage", with a plain recommendation to move on (setup-ci, then ship) and leftover nits logged rather than fixed. address-review recommends fixing Important findings only. The fix rounds were turning up ever-smaller nits.
+- **Checks are never skipped silently.** One `checks` list in `.claude/sdlc.json` holds every check a stage must run, slow ones included; build, fix, address-review, review, release and the verifier all run it. A check that can't run is reported as not run, with the reason. Two sessions skipped the end-to-end and database tests without saying why; the cause was a preview server I'd left running.
+- **Ask before stopping what the user started.** A review stopped my running demo without asking. Skills now ask first, and stop anything they started themselves.
+- **Tests get their own ports and database** (setup-stack), so a running demo can't block them and they can't wipe its data.

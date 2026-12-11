@@ -19,7 +19,7 @@ Work moves through six stages. Each stage ends by committing one file, and the n
 
 - Each change gets its own folder: `intent/<YYYY-MM-DD>-<slug>/` holding `intent.md`, `spec.md`, `plan.md` and, after review, `review.md`. One folder per change, never one master file. A later change to the same feature is a new folder.
 - `CLAUDE.md` at the repo root: this project's commands, conventions and recurring mistakes.
-- `.claude/sdlc.json`: the stack's format, lint and test commands, plus protected paths. The plugin's hooks read it, and do nothing until it exists.
+- `.claude/sdlc.json`: the stack's format, lint and test commands, the full `checks` list every stage runs, plus protected paths. The plugin's hooks read it, and do nothing until it exists.
 - `REVIEW.md` at the repo root: what the AI reviewer checks and what counts as Important.
 
 ## Rules that hold in every stage
@@ -29,6 +29,8 @@ Work moves through six stages. Each stage ends by committing one file, and the n
 3. Each file has a `Status:` line: `draft`, `approved`, `implemented` or `closed`. Only the user changes a file to `approved`.
 4. Working solo, the user is author, product owner and release approver. Ask them at each gate; don't assume approval.
 5. **One stage per session.** Start each stage in a new session that reads only the committed files. That keeps the earlier conversation (rejected ideas, half-decisions) from leaking in, leaves room for the stage's own work, and tests that the files stand on their own. If a stage needs something the files don't say, the fix is to add it to the right file, not to carry the conversation over.
+6. **Checks are never skipped silently.** The checks every stage runs are the `checks` list in `.claude/sdlc.json`, slow ones included. If one can't run, say which check, what's blocking it (a server holding its port, a missing database, say) and report it as **not run**, never as passed. Ask the user before stopping or changing anything they started, like a preview server; stop anything you started yourself before you finish, or say it's still running.
+7. **Stop when it's good enough.** A review with no Important findings means the change is done with review. Leftover nits are logged in review.md for later, not looped on. Recommend the next stage instead of another fix round.
 
 ## Answering "where are we?"
 

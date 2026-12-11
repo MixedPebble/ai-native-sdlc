@@ -7,7 +7,21 @@
     "typecheck": "",
     "build": "npm run build"
   },
-  "formatExtensions": [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".css", ".json"],
+  "checks": [
+    "npm run build",
+    "npm test",
+    "npm run lint"
+  ],
+  "formatExtensions": [
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".tsx",
+    ".css",
+    ".json"
+  ],
   "protectedPaths": [
     "package-lock.json",
     "dist/**",

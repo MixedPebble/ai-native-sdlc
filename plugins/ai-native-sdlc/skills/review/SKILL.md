@@ -32,7 +32,7 @@ Severity follows REVIEW.md. By default, **Important** means it would break behav
 
 ## Save the findings
 
-Write the review to `review.md` in the change's intent folder, from `${CLAUDE_PLUGIN_ROOT}/templates/review.md`. If one already exists, add a new round at the top and keep the earlier rounds. Number every finding (I1, I2 for Important; N1, N2 for nits) so a fix session can name them. Set `Status: open`, or `Status: clean` if there are no Important findings.
+Write the review to `review.md` in the change's intent folder, from `${CLAUDE_PLUGIN_ROOT}/templates/review-findings.md`. If one already exists, add a new round at the top and keep the earlier rounds. Number every finding (I1, I2 for Important; N1, N2 for nits) so a fix session can name them. Set `Status: open`, or `Status: clean` if there are no Important findings.
 
 Commit it as `review: <title>, round <n>`. A review file is the only thing this skill writes.
 

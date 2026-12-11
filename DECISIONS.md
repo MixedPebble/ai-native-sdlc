@@ -81,3 +81,7 @@ Source: my review of the output, plus the project session's own report on what w
 - **Checks are never skipped silently.** One `checks` list in `.claude/sdlc.json` holds every check a stage must run, slow ones included; build, fix, address-review, review, release and the verifier all run it. A check that can't run is reported as not run, with the reason. Two sessions skipped the end-to-end and database tests without saying why; the cause was a preview server I'd left running.
 - **Ask before stopping what the user started.** A review stopped my running demo without asking. Skills now ask first, and stop anything they started themselves.
 - **Tests get their own ports and database** (setup-stack), so a running demo can't block them and they can't wipe its data.
+
+## Changes in 0.3.2
+
+- **Renamed the findings template to `templates/review-findings.md`.** 0.3.0 added `templates/review.md` beside the existing `templates/REVIEW.md`. macOS file systems ignore letter case, so on a Mac they were one file and each overwrote the other. Template names now differ by more than case.

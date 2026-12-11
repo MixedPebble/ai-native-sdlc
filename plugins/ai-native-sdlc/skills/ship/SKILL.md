@@ -10,7 +10,7 @@ Requires the GitHub CLI (`gh`), signed in. If it isn't available, say so and sto
 
 ## 1. Open the PR
 
-1. Run `/ai-native-sdlc:review` first if it hasn't been run on the latest commit, and fix its Important findings.
+1. Check the change's `review.md`. If there's none for the latest commit, or it still has open Important findings, stop and tell the user to run `/ai-native-sdlc:review` (and `/ai-native-sdlc:address-review` for fixes) in new sessions first.
 2. Push the branch. Never push to main directly.
 3. Open the PR with `gh pr create`. The body includes:
    - a link to the change's intent.md, spec.md and plan.md,

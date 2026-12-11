@@ -7,7 +7,7 @@ Plan        → intent/<date>-<slug>/intent.md     (what and why)
 Design      → intent/<date>-<slug>/spec.md       (requirements and design)
 Build       → intent/<date>-<slug>/plan.md       (files, order, tests) → code
 Test        → checks run inside build; /fix is test-first
-Deploy      → review → PR → your approval → release behind a gate
+Deploy      → review (report only) → address-review → review again → PR → your approval → release behind a gate
 Maintain    → an alert becomes a new intent.md, and the loop restarts
 ```
 
@@ -54,7 +54,8 @@ All are namespaced, e.g. `/ai-native-sdlc:spec`. Bare names like `/spec` also wo
 | `plan-build [folder]` | Build | Turns an approved spec into plan.md. No code yet |
 | `build [folder]` | Build/Test | Implements plan.md step by step, with tests, keeping the plan in sync, then the verifier subagent |
 | `fix [bug]` | Test | Failing test first, then locks the tests and fixes the code |
-| `review [base]` | Deploy | Bug, security and compliance passes against REVIEW.md, spec and plan |
+| `review [base]` | Deploy | Bug, security and compliance passes against REVIEW.md, spec and plan. Saves review.md; never fixes |
+| `address-review [IDs]` | Deploy | Fixes the review findings you pick, test-first on the current branch, then hands back to review |
 | `ship` | Deploy | Opens the PR and works through comments and checks until it's green. Never merges |
 | `release` | Deploy | Changelog, version, checks, rollback check, then the production gate |
 | `diagnose [signal]` | Maintain | Read-only investigation, then writes a new intent.md |

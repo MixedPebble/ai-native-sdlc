@@ -1,7 +1,7 @@
 {
   "name": "ai-native-sdlc",
   "displayName": "AI-native SDLC",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A spec-first software lifecycle for Claude Code: intent.md, then spec.md, then plan.md, then code, with skills for policy, hooks for hard rules, and gates where a human signs off.",
   "author": {
     "name": "Dan Jackson"

@@ -12,12 +12,12 @@ Work moves through six stages. Each stage ends by committing one file, and the n
 | Design | `/ai-native-sdlc:spec` | intent.md + policy skills | `intent/<id>/spec.md` | Approve the spec, settle flagged conflicts |
 | Build | `/ai-native-sdlc:plan-build`, then `/ai-native-sdlc:build` | spec.md + codebase | `intent/<id>/plan.md`, code, tests | Approve plan.md before any code |
 | Test | runs inside build; `/ai-native-sdlc:fix` for bugs | plan.md | passing checks | None routine |
-| Deploy | `/ai-native-sdlc:review`, `/ai-native-sdlc:ship`, `/ai-native-sdlc:release` | REVIEW.md, spec, plan | PR, release | Approve merge and production release |
+| Deploy | `/ai-native-sdlc:review`, then `/ai-native-sdlc:address-review` (new session), review again, then `/ai-native-sdlc:ship`, `/ai-native-sdlc:release` | REVIEW.md, spec, plan, review.md | `intent/<id>/review.md`, PR, release | Pick which findings to fix; approve merge and production release |
 | Maintain | `/ai-native-sdlc:diagnose` | an alert, bug or ticket | a new `intent.md` | Triage: fix now, schedule or dismiss |
 
 ## Where things live
 
-- Each change gets its own folder: `intent/<YYYY-MM-DD>-<slug>/` holding `intent.md`, `spec.md` and `plan.md`. One folder per change, never one master file. A later change to the same feature is a new folder.
+- Each change gets its own folder: `intent/<YYYY-MM-DD>-<slug>/` holding `intent.md`, `spec.md`, `plan.md` and, after review, `review.md`. One folder per change, never one master file. A later change to the same feature is a new folder.
 - `CLAUDE.md` at the repo root: this project's commands, conventions and recurring mistakes.
 - `.claude/sdlc.json`: the stack's format, lint and test commands, plus protected paths. The plugin's hooks read it, and do nothing until it exists.
 - `REVIEW.md` at the repo root: what the AI reviewer checks and what counts as Important.

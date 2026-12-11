@@ -16,7 +16,7 @@ If the fix is bigger than one small PR, or it changes behavior users rely on, wr
 
 ## 2. Reproduce
 
-1. Create a branch `fix/<slug>`.
+1. If you're on `main`, create a branch `fix/<slug>`. If you're already on a feature or fix branch, stay on it. For findings from a review, use `/ai-native-sdlc:address-review` instead.
 2. Write a test that reproduces the bug.
 3. Run it, and confirm it fails **for the reason you expect**. A test that fails for some other reason proves nothing.
 4. Commit only the test: `test: reproduce <bug>`.

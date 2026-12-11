@@ -39,6 +39,13 @@ The spec is the "how" at the design level: requirements, the shape of the system
 - **Policies.** Write each applicable policy rule into the spec as a requirement, citing the skill it came from.
 - **Build order.** If the intent has pieces that could ship separately (collecting data vs. using it, say), recommend an order and say why, usually the piece the others depend on first. If a piece is big enough to be its own change, recommend splitting the intent, and say where the line falls.
 
+### Keep it lean
+
+- **Spec only the first piece.** When you recommend splitting, write requirements for the first piece only. Name the later pieces in one line each under Out of scope, as future intents, and point to any research they can reuse. Don't tag requirements for pieces that aren't being built now.
+- **MVP-sized.** Every requirement must serve the intent's success measures for this stage. Anything that only prepares for later stages (more users, more cities, extra integrations) goes in a "Later" list, not in Requirements. When in doubt, ask.
+- **Design level only.** Say what the system does, its main parts and how they connect, and the standards it meets. Leave table layouts, field lists, library choices beyond the stack, and file or component layout to plan.md.
+- **Aim for a spec the user can read in one sitting.** If it runs past about 200 lines or 25 requirements, look for what belongs in Later or in plan.md, and say so when you present it.
+
 ## 5. Write
 
 Create `spec.md` beside the intent from `templates/spec.md` in this plugin's folder (`${CLAUDE_PLUGIN_ROOT}/templates/spec.md`), with `Status: draft`.
